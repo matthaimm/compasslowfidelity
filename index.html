@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass Bio Labs — Low-Fi Wireframe</title>
+<style>
+  :root{
+    --ink:#2a2a2a; --mid:#888; --line:#bdbdbd; --fill:#ececec;
+    --soft:#f4f4f4; --paper:#fff; --r:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:#9a9a9a;color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,p{font-weight:400}
+  .hl{font-size:34px;line-height:1.15;font-weight:600;color:var(--ink)}
+  .hl .lt{font-weight:300;color:#555}
+  .h2{font-size:24px;font-weight:600}
+  .h3{font-size:15px;font-weight:600}
+  .sub{font-size:13px;color:#666;max-width:60ch}
+  .body{font-size:12px;color:#777}
+  .tiny{font-size:11px;color:var(--mid)}
+
+  .img{
+    background:var(--fill);border:1px solid var(--line);border-radius:var(--r);
+    position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+    color:var(--mid);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:center;
+  }
+  .img::before,.img::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top right,transparent calc(50% - 1px),var(--line),transparent calc(50% + 1px));pointer-events:none}
+  .img::after{background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--line),transparent calc(50% + 1px))}
+  .img span{position:relative;z-index:2;background:var(--fill);padding:2px 8px}
+
+  .btn{border:1.5px solid var(--ink);border-radius:var(--r);padding:11px 18px;font-size:12px;
+    color:var(--ink);background:var(--paper);text-align:center;display:inline-block;white-space:nowrap}
+  .btn.solid{background:var(--ink);color:#fff}
+  .btn.ghost{border-color:var(--mid);color:var(--mid)}
+  .field{border:1px solid var(--line);border-radius:var(--r);height:42px;background:var(--paper);
+    display:flex;align-items:center;padding:0 12px;color:var(--mid);font-size:12px}
+  .label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);margin-bottom:5px;display:block}
+  .eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#666;
+    border:1px solid var(--line);border-radius:20px;padding:5px 12px;display:inline-block}
+  .note{font-size:11px;color:var(--mid);font-style:italic}
+
+  .switcher{position:sticky;top:0;z-index:50;background:#2b2b2b;color:#fff;display:flex;gap:6px;
+    align-items:center;padding:10px 16px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .switcher .title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-right:12px;opacity:.85}
+  .tab{font-size:11px;padding:7px 12px;border-radius:4px;border:1px solid #555;color:#ccc;cursor:pointer;background:transparent}
+  .tab:hover{border-color:#aaa;color:#fff}
+  .tab.active{background:#fff;color:#222;border-color:#fff;font-weight:600}
+
+  .frame{max-width:1180px;margin:28px auto;background:var(--paper);border-radius:6px;
+    box-shadow:0 18px 60px rgba(0,0,0,.28);overflow:hidden}
+  .screen{display:block}
+  .screen-tag{background:var(--soft);border-bottom:1px solid var(--line);padding:8px 24px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+
+  .wf-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid var(--line);gap:16px}
+  .logo{font-size:13px;font-weight:700;letter-spacing:.02em}
+  .wf-nav .links{display:flex;gap:18px;font-size:12px;color:#555}
+  .wf-foot{background:var(--soft);border-top:1px solid var(--line);padding:26px 32px;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:11px;color:#666}
+  .wf-foot .links{display:flex;gap:14px;flex-wrap:wrap}
+
+  .sec{padding:46px 32px;border-bottom:1px solid var(--soft)}
+  .center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .row{display:flex;gap:20px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .card{border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:9px;background:var(--paper)}
+  .sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:26px;align-items:flex-start}
+  .statwrap{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .stat{border:1px solid var(--line);border-radius:var(--r);padding:16px 24px;text-align:center;display:flex;flex-direction:column;gap:4px;min-width:120px}
+  .stat .big{font-size:24px;font-weight:700}
+  .feed{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden;text-align:left}
+  .feed-hd{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .feed-hd .live{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#555;border:1px solid var(--line);border-radius:20px;padding:3px 9px}
+  .feedrow{display:grid;grid-template-columns:118px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--soft);font-size:12px}
+  .feedrow:last-child{border-bottom:none}
+  .feedrow .state{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#555;display:flex;align-items:center;gap:7px}
+  .feedrow .sku{color:var(--ink);font-weight:600}
+  .feedrow .when{color:var(--mid);font-size:11px;white-space:nowrap}
+  .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);flex-shrink:0}
+  .dot.run{background:var(--ink)}
+  .dot.done{background:var(--ink);border:none;position:relative}
+  .dot.next{background:transparent}
+  .faq{border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+  .plus{font-size:20px;color:var(--mid);line-height:1}
+  .icon{width:38px;height:38px;border:1px solid var(--line);border-radius:var(--r);background:var(--soft);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--mid)}
+  .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+  .check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#555}
+  .check b{color:var(--ink)}
+  .ck{font-weight:700;color:#444}
+  html{scroll-behavior:smooth}
+  .wf-nav .links a,.wf-foot .links a{color:inherit;text-decoration:none;cursor:pointer}
+  .wf-nav .links a:hover,.wf-foot .links a:hover{color:var(--ink);text-decoration:underline}
+  a.btn{text-decoration:none;cursor:pointer}
+  @media(max-width:900px){
+    .g3,.g4{grid-template-columns:1fr 1fr}
+    .row,.login-split{flex-direction:column !important}
+    .row>.img,.login-split>.img{min-height:220px !important;flex-basis:auto !important;width:100% !important}
+    .hl{font-size:28px}
+    .wf-nav{flex-wrap:wrap;gap:10px}
+    .wf-nav .links{gap:12px;flex-wrap:wrap;font-size:11px}
+  }
+  @media(max-width:560px){
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    .sec{padding:36px 20px}
+    .wf-nav,.wf-foot{padding:14px 20px}
+    .hl{font-size:24px}.h2{font-size:20px}
+    .feedrow{grid-template-columns:1fr;gap:4px;align-items:flex-start}
+    .feedrow .when{white-space:normal}
+    .statwrap{gap:10px}
+    .stat{min-width:0;flex:1}
+    .sub{max-width:100%}
+    .row[style*="width:60%"]{width:100% !important}
+    .wf-foot{flex-direction:column;gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+<!-- ============ HOME ============ -->
+<section class="screen active" id="home">
+  <div class="wf-nav">
+    <div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a><a href="#path">Path Peptides</a></div>
+    <a href="#login" class="btn">Client Login</a>
+  </div>
+
+  <div class="sec center">
+    <span class="eyebrow">USA-Made · Bulk Peptide Manufacturing</span>
+    <h1 class="hl" style="max-width:18ch">Leading USA-made <span class="lt">peptide innovation.</span></h1>
+    <p class="sub">Compass Bio Labs manufactures research peptides in bulk, at scale — built on transparency at every step. Every compound, every batch, fully documented and independently verified.</p>
+    <div class="row" style="flex-direction:row;margin-top:6px"><div class="btn solid">Explore Our Facility</div><div class="btn">Contact Us</div></div>
+
+    <!-- live production bar: two stats + schedule feed -->
+    <div style="margin-top:30px;width:100%;max-width:920px;display:flex;flex-direction:column;gap:16px">
+      <div class="row" style="flex-direction:row;gap:16px">
+        <div class="stat" style="flex:1"><span class="big">2.4M+</span><span class="tiny">Vials Produced</span></div>
+        <div class="stat" style="flex:1"><span class="big">80+</span><span class="tiny">Compounds Available</span></div>
+      </div>
+      <div class="feed">
+        <div class="feed-hd"><span class="h3" style="font-size:13px">Production Schedule</span><span class="live">● Live Feed</span></div>
+        <div class="feedrow">
+          <span class="state"><span class="dot run"></span>Now Running</span>
+          <span class="sku">Semaglutide 10mg — SKU CBL-SEMA-10</span>
+          <span class="when">Est. complete Jun 2</span>
+        </div>
+        <div class="feedrow">
+          <span class="state"><span class="dot done"></span>Just Ran</span>
+          <span class="sku">BPC-157 5mg — SKU CBL-BPC-05</span>
+          <span class="when">Completed May 27</span>
+        </div>
+        <div class="feedrow">
+          <span class="state"><span class="dot next"></span>Up Next</span>
+          <span class="sku">Tirzepatide 15mg — SKU CBL-TIRZ-15</span>
+          <span class="when">Starts Jun 3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="eyebrow">Our Facility</span><h2 class="h2">A high-level look inside.</h2>
+      <p class="body">Every stage of bulk production happens under one roof — synthesis, testing, fill, and documentation, all in a controlled and independently verified environment.</p></div>
+    <div class="grid g3">
+      <div class="card"><div class="icon">ICON</div><span class="h3">Bulk Synthesis</span><p class="body">High-volume peptide production via validated protocols — 80+ compounds.</p></div>
+      <div class="card"><div class="icon">ICON</div><span class="h3">ISO-5 Cleanroom</span><p class="body">Sterile fill & finish under aseptic technique with active particle monitoring.</p></div>
+      <div class="card"><div class="icon">ICON</div><span class="h3">Analytical Testing</span><p class="body">On-site HPLC & mass spectrometry verifying purity, identity, and potency.</p></div>
+      <div class="card"><div class="icon">ICON</div><span class="h3">QC &amp; Third-Party Review</span><p class="body">Internal review plus independent accredited-lab verification on every batch.</p></div>
+      <div class="card"><div class="icon">ICON</div><span class="h3">COA Documentation</span><p class="body">Certificate of Analysis with full traceability from raw API to finished vial.</p></div>
+      <div class="card"><div class="icon">ICON</div><span class="h3">Lyophilization &amp; Storage</span><p class="body">Freeze-drying for stability, with tracked chain-of-custody storage.</p></div>
+    </div>
+    <div style="margin-top:20px"><div class="btn">View Full Facility →</div></div>
+  </div>
+
+  <div class="sec" style="background:var(--soft)">
+    <div class="sec-head"><span class="eyebrow">Our Values</span><h2 class="h2">The values driving our journey</h2>
+      <p class="body">We take pride in manufacturing premium products with the purest raw API available.</p></div>
+    <div class="grid g3">
+      <div class="card"><div class="icon">◇</div><span class="h3">Precision</span><p class="body">Exacting standards at every stage for purity and performance.</p></div>
+      <div class="card"><div class="icon">◇</div><span class="h3">Safety</span><p class="body">Rigorous testing and compliance built into every process.</p></div>
+      <div class="card"><div class="icon">◇</div><span class="h3">Innovation</span><p class="body">Constantly innovating with new blends and formulas.</p></div>
+      <div class="card"><div class="icon">◇</div><span class="h3">Transparency</span><p class="body">Full documentation and third-party verification on every batch — nothing hidden.</p></div>
+      <div class="card"><div class="icon">◇</div><span class="h3">Consistency</span><p class="body">Validated protocols deliver the same purity and potency, batch after batch.</p></div>
+      <div class="card"><div class="icon">◇</div><span class="h3">Passion</span><p class="body">Peptide science is at the core of everything we do.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="eyebrow">FAQ</span><h2 class="h2">Have any questions?</h2>
+      <p class="body">If you have additional questions, use our live chat or call the toll-free number below.</p></div>
+    <div class="grid" style="gap:10px">
+      <div class="faq"><span>What is your client onboarding process?</span><span class="plus">+</span></div>
+      <div class="faq"><span>What quality control measures do you follow?</span><span class="plus">+</span></div>
+      <div class="faq"><span>Where are your products made?</span><span class="plus">+</span></div>
+      <div class="faq"><span>How do I start working with Compass Bio Labs?</span><span class="plus">+</span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--soft)">
+    <div class="sec-head"><span class="eyebrow">Contact Us</span><h2 class="h2">Let's start a conversation</h2>
+      <p class="body">Contact us with any questions or peptide-related inquiries. We respond within one business day.</p></div>
+    <div class="grid g2" style="max-width:760px">
+      <div><span class="label">First Name</span><div class="field">First name</div></div>
+      <div><span class="label">Last Name</span><div class="field">Last name</div></div>
+      <div><span class="label">Email Address</span><div class="field">you@clinic.com</div></div>
+      <div><span class="label">Phone</span><div class="field">(000) 000-0000</div></div>
+      <div style="grid-column:1/3"><span class="label">Message</span><div class="field" style="height:84px;align-items:flex-start;padding-top:12px">Your message…</div></div>
+      <div class="btn solid" style="grid-column:1/3;justify-self:start">Send Message</div>
+    </div>
+  </div>
+
+  <div class="wf-foot">
+    <div><div class="logo">COMPASS BIO LABS</div><div class="tiny" style="margin-top:8px">© 2026 All rights reserved</div></div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a><a href="#path">Path Peptides</a></div>
+    <div>1-855-382-6672</div>
+  </div>
+</section>
+
+<!-- ============ FACILITY ============ -->
+<section class="screen" id="facility">
+  <div class="wf-nav"><div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a><a href="#path">Path Peptides</a></div>
+    <a href="#login" class="btn">Client Login</a></div>
+
+  <div class="sec center">
+    <span class="eyebrow">Our Facility</span>
+    <h1 class="hl" style="max-width:16ch">Where precision meets production.</h1>
+    <p class="sub">Every batch begins here — in a controlled, documented, and independently verified environment built to the highest standards in compounding.</p>
+    <div class="statwrap" style="margin-top:18px">
+      <div class="stat"><span class="big">ISO-5</span><span class="tiny">Cleanroom Facility</span></div>
+      <div class="stat"><span class="big">10+ yrs</span><span class="tiny">Manufacturing Experience</span></div>
+      <div class="stat"><span class="big">100%</span><span class="tiny">Third-Party COA / Batch</span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--soft)">
+    <div class="sec-head"><span class="eyebrow">Inside the Lab</span></div>
+    <div class="row">
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+        <h2 class="h2">Infrastructure built for integrity.</h2>
+        <p class="body">Our facility operates under strict quality management protocols, combining pharmaceutical-grade equipment with a team that has spent over a decade refining every process. From raw API intake through final fill, nothing leaves untested.</p>
+        <p class="body" style="font-style:italic">"We don't cut corners — because our clients' patients can't afford for us to."</p>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="row" style="flex-direction:row;justify-content:space-between;align-items:center"><span class="h3">Facility Status</span><span class="eyebrow">All Systems Operational</span></div>
+        <div class="faq"><span>ISO-5 Cleanroom — particle monitoring</span><span class="tiny">● Active</span></div>
+        <div class="faq"><span>Analytical Testing — HPLC + mass spec</span><span class="tiny">● Active</span></div>
+        <div class="faq"><span>QC Review — third-party verification</span><span class="tiny">● Active</span></div>
+        <div class="faq"><span>Approved Sourcing — vetted vendors</span><span class="tiny">● Active</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="eyebrow">Capabilities</span><h2 class="h2">What we do inside our walls.</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="num">01</div><span class="h3">Peptide Synthesis</span><p class="body">Custom production via validated protocols. 80+ peptides with documentation at every stage.</p></div>
+      <div class="card"><div class="num">02</div><span class="h3">Analytical Testing</span><p class="body">On-site HPLC & mass spec backed by independent third-party verification per batch.</p></div>
+      <div class="card"><div class="num">03</div><span class="h3">Sterile Fill & Finish</span><p class="body">Aseptic ISO-5 filling. Every vial sealed, labeled, tracked with full chain of custody.</p></div>
+      <div class="card"><div class="num">04</div><span class="h3">Custom Formulation</span><p class="body">Specific blend, concentration, or delivery format developed to spec with providers.</p></div>
+      <div class="card"><div class="num">05</div><span class="h3">QA / COA Documentation</span><p class="body">Certificate of Analysis for every batch. Full traceability from raw API to finish.</p></div>
+      <div class="card"><div class="num">06</div><span class="h3">Lyophilization</span><p class="body">Freeze-drying for improved stability & shelf life on select formulations.</p></div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--soft)">
+    <div class="sec-head"><span class="eyebrow">Virtual Tour</span><h2 class="h2">See inside the facility.</h2></div>
+    <div class="img" style="aspect-ratio:16/9;width:100%;margin-bottom:18px;flex-direction:column;gap:12px">
+      <span style="font-size:30px;line-height:1;border:1.5px solid var(--mid);border-radius:8px;padding:10px 14px">🔒</span>
+      <span>Facility Tour · Locked</span>
+    </div>
+    <div class="center" style="margin-top:6px"><div class="btn solid">View Tour →</div>
+      <p class="note" style="margin-top:10px">Opens the password-protected tour page</p></div>
+  </div>
+
+  <div class="wf-foot"><div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a></div>
+    <div>© 2026 All rights reserved</div></div>
+</section>
+
+<!-- ============ WHITE LABEL ============ -->
+<section class="screen" id="whitelabel">
+  <div class="wf-nav"><div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a><a href="#path">Path Peptides</a></div>
+    <a href="#login" class="btn">Client Login</a></div>
+
+  <div class="sec center">
+    <span class="eyebrow">Private Label Program</span>
+    <h1 class="hl" style="max-width:16ch">Your brand. <span class="lt">Made yours, end to end.</span></h1>
+    <p class="sub">Launch a premium peptide line built on Compass manufacturing — every element of the product customized to your brand, with full transparency and COA support on every batch.</p>
+  </div>
+
+  <!-- vial-centric capabilities -->
+  <div class="sec" style="background:var(--soft)">
+    <div class="sec-head"><span class="eyebrow">Customization Capabilities</span><h2 class="h2">Every detail, made yours.</h2>
+      <p class="body">Start with the vial and customize outward. Anything you see here, we tailor to your brand and spec.</p></div>
+    <div class="row" style="align-items:stretch">
+      <div class="img" style="flex:0 0 240px;min-height:420px;flex-direction:column;gap:10px">
+        <span>Vial<br>Visual</span>
+        <span class="tiny" style="background:var(--fill)">(annotated callouts)</span>
+      </div>
+      <div class="grid g2" style="flex:1">
+        <div class="card"><div class="icon">ICON</div><span class="h3">Custom Cap Colors</span><p class="body">Flip-off cap colors matched to your brand palette.</p></div>
+        <div class="card"><div class="icon">ICON</div><span class="h3">Custom Label &amp; Branding</span><p class="body">Your logo, artwork, and compliant copy — printed to spec.</p></div>
+        <div class="card"><div class="icon">ICON</div><span class="h3">Custom Boxes</span><p class="body">Branded cartons, inserts, and unboxing experience.</p></div>
+        <div class="card"><div class="icon">ICON</div><span class="h3">Custom Formulations</span><p class="body">Specific blends, concentrations, and delivery formats.</p></div>
+        <div class="card"><div class="icon">ICON</div><span class="h3">Custom Vial Colors</span><p class="body">Clear, amber, or custom-tinted glass options.</p></div>
+        <div class="card"><div class="icon">ICON</div><span class="h3">Custom Vial Sizes</span><p class="body">Multiple fill volumes and vial formats available.</p></div>
+      </div>
+    </div>
+    <div class="card center" style="margin-top:18px;padding:18px">
+      <p class="body" style="margin:0">Built on industry-leading supplies — <b style="color:var(--ink)">Gerresheimer vials</b> and <b style="color:var(--ink)">West Pack caps</b>.</p>
+    </div>
+  </div>
+
+  <!-- pre-qualifying form -->
+  <div class="sec">
+    <div class="sec-head"><span class="eyebrow">Get Started</span><h2 class="h2">Interested in private labeling?</h2>
+      <p class="body">Tell us about your brand and goals. The more detail you share, the faster we can pre-qualify and scope your program. We respond within one business day.</p></div>
+    <div class="grid g2" style="max-width:760px">
+      <div><span class="label">First Name</span><div class="field">First name</div></div>
+      <div><span class="label">Last Name</span><div class="field">Last name</div></div>
+      <div><span class="label">Email</span><div class="field">you@brand.com</div></div>
+      <div><span class="label">Phone</span><div class="field">(000) 000-0000</div></div>
+      <div><span class="label">Company / Brand Name</span><div class="field">Brand name</div></div>
+      <div><span class="label">Website (if any)</span><div class="field">yourbrand.com</div></div>
+      <div><span class="label">Product Categories of Interest</span><div class="field">Select / multi-select ▾</div></div>
+      <div><span class="label">Estimated Monthly Volume</span><div class="field">e.g. 500–1,000 units ▾</div></div>
+      <div><span class="label">Target Launch Timeline</span><div class="field">e.g. 30 / 60 / 90 days ▾</div></div>
+      <div><span class="label">Existing Branding / Packaging?</span><div class="field">Yes / No / In progress ▾</div></div>
+      <div style="grid-column:1/3"><span class="label">Tell us about your project</span><div class="field" style="height:84px;align-items:flex-start;padding-top:12px">Products, goals, current sourcing…</div></div>
+      <div class="btn solid" style="grid-column:1/3;justify-self:start">Submit Inquiry</div>
+    </div>
+  </div>
+
+  <div class="wf-foot"><div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a></div>
+    <div>© 2026 All rights reserved</div></div>
+</section>
+
+<!-- ============ COAs ============ -->
+<section class="screen" id="coas">
+  <div class="wf-nav"><div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a><a href="#path">Path Peptides</a></div>
+    <a href="#login" class="btn">Client Login</a></div>
+
+  <div class="sec center">
+    <span class="eyebrow">Certificates of Analysis</span>
+    <h1 class="hl" style="max-width:18ch">Independently tested. <span class="lt">Third-party verified.</span></h1>
+    <p class="sub">Every batch is sent to an accredited independent laboratory that issues the Certificate of Analysis — not graded by the people who made it. Enter your batch number below to access your certificate.</p>
+  </div>
+
+  <div class="sec" style="background:var(--soft)">
+    <div class="sec-head"><span class="eyebrow">Our Testing Process</span><h2 class="h2">Verified by an independent lab — every batch.</h2>
+      <p class="body">We don't self-certify. Every batch is sampled and submitted to an accredited third-party laboratory for analysis, and that lab issues the official COA under its own accreditation. Independent results you can trust.</p></div>
+    <div class="grid g3">
+      <div class="card"><div class="num">1</div><span class="h3">Batch sampled &amp; submitted</span><p class="body">A representative sample from every production batch is sent to an accredited independent laboratory.</p></div>
+      <div class="card"><div class="num">2</div><span class="h3">Independent third-party analysis</span><p class="body">The lab runs HPLC, mass spec, and sterility analysis, then verifies purity, identity, and potency on its own equipment.</p></div>
+      <div class="card"><div class="num">3</div><span class="h3">COA issued &amp; published</span><p class="body">The lab issues the formal COA under its accreditation. We publish it here — downloadable PDF, shareable with patients or compliance.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="grid g2">
+      <div class="card"><span class="h3">What every batch is tested for</span>
+        <div class="check"><span class="ck">✓</span> HPLC purity analysis</div>
+        <div class="check"><span class="ck">✓</span> Mass spectrometry identity confirmation</div>
+        <div class="check"><span class="ck">✓</span> Potency & concentration verification</div>
+        <div class="check"><span class="ck">✓</span> Sterility & endotoxin screening</div>
+        <div class="check"><span class="ck">✓</span> pH & osmolality checks</div>
+        <div class="check"><span class="ck">✓</span> Visual inspection & particulate matter</div>
+      </div>
+      <div class="card"><span class="h3">What the final COA includes</span>
+        <div class="check"><span class="ck">✓</span> Product name, batch number, manufacture date</div>
+        <div class="check"><span class="ck">✓</span> Identity confirmation (HPLC / mass spec)</div>
+        <div class="check"><span class="ck">✓</span> Purity percentage & potency results</div>
+        <div class="check"><span class="ck">✓</span> Sterility & endotoxin test results</div>
+        <div class="check"><span class="ck">✓</span> Third-party lab name & accreditation number</div>
+        <div class="check"><span class="ck">✓</span> Pass/Fail status with specification reference</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec center" style="background:var(--soft)">
+    <span class="eyebrow">Third-Party Verified · ISO-5 Produced</span>
+    <h2 class="h2">COA Batch Search</h2>
+    <p class="body">Please enter your batch number below to begin your search.</p>
+    <div class="row" style="flex-direction:row;width:60%;max-width:520px"><div class="field" style="flex:1">Enter batch number…</div><div class="btn solid">Search</div></div>
+    <p class="note">Your batch number is printed on the product label and included in your order confirmation email. Support: 1-855-382-6672</p>
+  </div>
+
+  <div class="wf-foot"><div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a></div>
+    <div>© 2026 All rights reserved</div></div>
+</section>
+
+<!-- ============ PATH PEPTIDES ============ -->
+<section class="screen" id="path">
+  <div class="wf-nav"><div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a><a href="#path">Path Peptides</a></div>
+    <a href="#login" class="btn">Client Login</a></div>
+
+  <div class="sec center">
+    <span class="eyebrow">Powered by Compass Bio Labs · Since May 2025</span>
+    <h1 class="hl" style="max-width:16ch">The brand that <span class="lt">clinics trust.</span></h1>
+    <p class="sub">Path Peptides is our in-house brand — born out of Compass Bio Labs in May 2025 and now trusted by over 3,000 clinics nationwide. Built on the same ISO-5 infrastructure, third-party testing, and uncompromising standards.</p>
+    <div class="btn solid" style="margin-top:4px">Partner With Path</div>
+  </div>
+
+  <div class="sec" style="background:var(--soft)">
+    <div class="card" style="max-width:760px;margin:0 auto">
+      <div class="row" style="flex-direction:row;justify-content:space-between;align-items:center"><span class="h3">Path Peptides — In-House Brand</span><span class="eyebrow">Active</span></div>
+      <div class="grid g2" style="margin-top:4px">
+        <div class="faq"><span class="tiny">Founded</span><span>May 2025</span></div>
+        <div class="faq"><span class="tiny">Clinic Partners</span><span>3,000+ Nationwide</span></div>
+        <div class="faq"><span class="tiny">Manufacturer</span><span>Compass Bio Labs</span></div>
+        <div class="faq"><span class="tiny">Facility Standard</span><span>ISO-5 Cleanroom</span></div>
+        <div class="faq" style="grid-column:1/3"><span class="tiny">COA on Every Batch</span><span>Third-Party Verified</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec center">
+    <h2 class="h2">Partner with Path Peptides.</h2>
+    <p class="sub">Provider onboarding, the full catalog, and account management all live on the Path Peptides site.</p>
+    <div class="btn solid" style="margin-top:4px">Partner With Path → pathpeptides.com</div>
+    <p class="note">Links out to the Path Peptides website</p>
+  </div>
+
+  <div class="wf-foot"><div class="logo">COMPASS BIO LABS</div>
+    <div class="links"><a href="#home">Home</a><a href="#facility">Our Facility</a><a href="#whitelabel">Private Label</a><a href="#coas">COAs</a><a href="#path">Path Peptides</a></div>
+    <div>© 2026 All rights reserved</div></div>
+</section>
+
+<!-- ============ PROVIDER LOGIN ============ -->
+<section class="screen" id="login">
+  <div class="wf-nav"><div class="logo">COMPASS BIO LABS</div><div class="btn ghost">Apply for Provider Access</div></div>
+
+  <div class="login-split" style="display:flex">
+    <div style="flex:1;padding:60px 48px;display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <span class="eyebrow">Provider Portal · Secure Access</span>
+      <h2 class="h2">Client Login</h2>
+      <p class="body">Access your account to place orders, view COAs, and manage your peptide program.</p>
+      <div style="margin-top:6px"><span class="label">Email Address</span><div class="field">you@clinic.com</div></div>
+      <div><span class="label">Password</span><div class="field">••••••••</div></div>
+      <span class="note" style="align-self:flex-end">Forgot password?</span>
+      <div class="btn solid">Sign In to Portal →</div>
+      <p class="tiny">Don't have an account? <b>Apply for Provider Access</b></p>
+    </div>
+    <div class="img" style="flex:1;min-height:520px"><span>Image</span></div>
+  </div>
+</section>
+
+
+</div>
+
+
+</body>
+</html>
